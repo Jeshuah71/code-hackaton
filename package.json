@@ -1,0 +1,32 @@
+{
+  "name": "medguard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "seed:neo4j": "npx ts-node scripts/seed-neo4j.ts",
+    "seed:algolia": "npx ts-node scripts/seed-algolia.ts",
+    "seed:all": "npm run seed:neo4j && npm run seed:algolia"
+  },
+  "dependencies": {
+    "algoliasearch": "^5.52.1",
+    "neo4j-driver": "^6.0.1",
+    "next": "14.2.23",
+    "react": "^18",
+    "react-dom": "^18",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.23",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}
