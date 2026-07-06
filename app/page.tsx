@@ -34,7 +34,6 @@ const copy = {
     alreadyAdded: (name: string) => `${name} is already on the list.`,
     maxReached: "You can check up to 10 medications at a time.",
     chooseResult: "Choose a medication from the search results.",
-    demoLoaded: "Demo medications loaded. Click Check interactions to view the report.",
     medicationsToCheck: "Medications to check",
     emptyList: "Search and add at least two items to check for interactions.",
     remove: "Remove",
@@ -77,7 +76,6 @@ const copy = {
     alreadyAdded: (name: string) => `${name} ya está en la lista.`,
     maxReached: "Puede revisar hasta 10 medicamentos a la vez.",
     chooseResult: "Elija un medicamento de los resultados de búsqueda.",
-    demoLoaded: "Medicamentos de ejemplo cargados. Presione Revisar interacciones.",
     medicationsToCheck: "Medicamentos para revisar",
     emptyList: "Busque y agregue al menos dos elementos para revisar interacciones.",
     remove: "Quitar",
@@ -286,11 +284,12 @@ export default function Home() {
     router.push(`/results?${params.toString()}`);
   }
 
-  function loadDemoPreset(drugs: SearchDrugHit[]) {
-    setSelected(drugs);
-    setQuery("");
-    setMatches([]);
-    setMessage(t.demoLoaded);
+  function presetHref(drugs: SearchDrugHit[]) {
+    const params = new URLSearchParams();
+    drugs.forEach((drug) => params.append("drugs", drug.name));
+    params.set("lang", language);
+    params.set("region", region);
+    return `/results?${params.toString()}`;
   }
 
   return (
@@ -343,11 +342,10 @@ export default function Home() {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {demoPresets.map((preset, index) => (
-                <button
-                  className="rounded-lg border border-[#B9C9C4] bg-white p-4 text-left shadow-sm transition hover:border-[#0F6E56] hover:bg-[#F2F7F5]"
+                <a
+                  className="rounded-lg border border-[#B9C9C4] bg-white p-4 text-left shadow-sm transition hover:border-[#0F6E56] hover:bg-[#F2F7F5] focus:outline-none focus:ring-4 focus:ring-[#0F6E56]/20"
+                  href={presetHref(preset.drugs)}
                   key={t.demoPresets[index].label}
-                  onClick={() => loadDemoPreset(preset.drugs)}
-                  type="button"
                 >
                   <span className="block text-base font-semibold text-[#0F6E56]">
                     {t.demoPresets[index].label}
@@ -355,7 +353,7 @@ export default function Home() {
                   <span className="mt-1 block text-sm leading-5 text-[#5E6C67]">
                     {t.demoPresets[index].description}
                   </span>
-                </button>
+                </a>
               ))}
             </div>
           </div>
